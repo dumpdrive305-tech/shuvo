@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ওজন বাড়ানোর দৈনিক রুটিন</title>
+
+<!-- PWA Meta Tags -->
+<meta name="theme-color" content="#f5f2ee">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ওজন রুটিন">
+<meta name="description" content="সুস্থভাবে ওজন বাড়ানোর জন্য পরিকল্পিত খাদ্যতালিকা">
+
+<!-- Manifest (inline via JS, no separate file needed) -->
+<link rel="manifest" href="#" id="manifest-placeholder">
+
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -176,6 +188,48 @@
     line-height: 1.6;
   }
 
+  /* PWA install banner */
+  #install-banner {
+    display: none;
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1a1a;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-size: 13px;
+    z-index: 999;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    max-width: 340px;
+    width: calc(100% - 2rem);
+  }
+
+  #install-banner.show { display: flex; }
+
+  #install-banner button {
+    background: #fff;
+    color: #1a1a1a;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  #install-banner .dismiss {
+    background: transparent;
+    color: #aaa;
+    padding: 6px;
+    font-weight: 400;
+  }
+
   @media (max-width: 480px) {
     .food-grid { grid-template-columns: 1fr; }
     .activity-row { flex-direction: column; }
@@ -305,5 +359,116 @@
   </div>
 
 </div>
+
+<!-- PWA Install Banner -->
+<div id="install-banner">
+  <span>অ্যাপ হিসেবে ইনস্টল করবে?</span>
+  <button id="install-btn">ইনস্টল</button>
+  <button class="dismiss" id="dismiss-btn">✕</button>
+</div>
+
+<script>
+  // ── 1. Inject Web App Manifest dynamically ──────────────────────────────
+  const manifest = {
+    name: "ওজন বাড়ানোর দৈনিক রুটিন",
+    short_name: "ওজন রুটিন",
+    description: "সুস্থভাবে ওজন বাড়ানোর পরিকল্পিত খাদ্যতালিকা",
+    start_url: "./",
+    display: "standalone",
+    background_color: "#f5f2ee",
+    theme_color: "#f5f2ee",
+    orientation: "portrait",
+    icons: [
+      {
+        src: "data:image/svg+xml," + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+            <rect width="192" height="192" rx="40" fill="#1a1a1a"/>
+            <text x="96" y="130" font-size="110" text-anchor="middle" fill="white">🍚</text>
+          </svg>
+        `),
+        sizes: "192x192",
+        type: "image/svg+xml",
+        purpose: "any maskable"
+      },
+      {
+        src: "data:image/svg+xml," + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <rect width="512" height="512" rx="100" fill="#1a1a1a"/>
+            <text x="256" y="360" font-size="300" text-anchor="middle" fill="white">🍚</text>
+          </svg>
+        `),
+        sizes: "512x512",
+        type: "image/svg+xml",
+        purpose: "any maskable"
+      }
+    ]
+  };
+
+  const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+  const manifestURL = URL.createObjectURL(blob);
+  document.getElementById("manifest-placeholder").href = manifestURL;
+
+  // ── 2. Register Service Worker (inline via Blob) ────────────────────────
+  const swCode = `
+    const CACHE = 'ojjon-routine-v1';
+    const ASSETS = ['./', './index.html'];
+
+    self.addEventListener('install', e => {
+      e.waitUntil(
+        caches.open(CACHE).then(c => c.addAll(ASSETS))
+      );
+      self.skipWaiting();
+    });
+
+    self.addEventListener('activate', e => {
+      e.waitUntil(
+        caches.keys().then(keys =>
+          Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+        )
+      );
+      self.clients.claim();
+    });
+
+    self.addEventListener('fetch', e => {
+      e.respondWith(
+        caches.match(e.request).then(r => r || fetch(e.request))
+      );
+    });
+  `;
+
+  if ('serviceWorker' in navigator) {
+    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+    const swURL = URL.createObjectURL(swBlob);
+    navigator.serviceWorker.register(swURL).catch(() => {});
+  }
+
+  // ── 3. PWA Install prompt ───────────────────────────────────────────────
+  let deferredPrompt = null;
+  const banner = document.getElementById('install-banner');
+  const installBtn = document.getElementById('install-btn');
+  const dismissBtn = document.getElementById('dismiss-btn');
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    banner.classList.add('show');
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    banner.classList.remove('show');
+  });
+
+  dismissBtn.addEventListener('click', () => {
+    banner.classList.remove('show');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    banner.classList.remove('show');
+  });
+</script>
 </body>
 </html>
