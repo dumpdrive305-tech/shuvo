@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ওজন বাড়ানোর দৈনিক রুটিন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: #f5f2ee;
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    letter-spacing: -0.02em;
+  }
+
+  header p {
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 6px;
+  }
+
+  .meal-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
+    border: 1px solid #e8e3dc;
+  }
+
+  .meal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .badge {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  .badge-morning { background: #fef3e2; color: #a05c00; }
+  .badge-noon    { background: #e8f5e2; color: #2e6e12; }
+  .badge-night   { background: #e4effc; color: #1557a0; }
+  .badge-snack   { background: #ede9fe; color: #5b3eb5; }
+
+  .meal-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    flex: 1;
+  }
+
+  .meal-time {
+    font-size: 12px;
+    color: #aaa;
+  }
+
+  .food-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .food-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f6f2;
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+
+  .food-name {
+    font-size: 14px;
+    color: #333;
+  }
+
+  .food-amount {
+    font-size: 12px;
+    color: #888;
+    font-weight: 500;
+    text-align: right;
+    margin-left: 8px;
+    white-space: nowrap;
+  }
+
+  .activity-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .activity-item {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #e8e3dc;
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+
+  .activity-time {
+    font-size: 11px;
+    color: #aaa;
+    margin-bottom: 4px;
+  }
+
+  .activity-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #444;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #e8e3dc;
+    margin: 1.5rem 0;
+  }
+
+  .summary {
+    display: flex;
+    gap: 10px;
+    margin-top: 0.5rem;
+  }
+
+  .summary-box {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #e8e3dc;
+    border-radius: 12px;
+    padding: 12px 16px;
+    text-align: center;
+  }
+
+  .summary-label {
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 4px;
+  }
+
+  .summary-val {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  .tip {
+    background: #e8f5ee;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-top: 1rem;
+    font-size: 13px;
+    color: #2a6e4a;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 480px) {
+    .food-grid { grid-template-columns: 1fr; }
+    .activity-row { flex-direction: column; }
+    .summary { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>ওজন বাড়ানোর দৈনিক রুটিন</h1>
+    <p>সুস্থভাবে ওজন বাড়ানোর জন্য পরিকল্পিত খাদ্যতালিকা</p>
+  </header>
+
+  <!-- সকালের নাস্তা -->
+  <div class="meal-card">
+    <div class="meal-header">
+      <span class="badge badge-morning">সকাল</span>
+      <span class="meal-title">সকালের নাস্তা</span>
+      <span class="meal-time">সকাল ৭:৩০ – ৮:০০</span>
+    </div>
+    <div class="food-grid">
+      <div class="food-item"><span class="food-name">ভাত</span><span class="food-amount">১ – ১.৫ কাপ</span></div>
+      <div class="food-item"><span class="food-name">ডিম (সিদ্ধ বা ভাজি)</span><span class="food-amount">২টি</span></div>
+      <div class="food-item"><span class="food-name">ঘি (ভাতে)</span><span class="food-amount">১ চা চামচ</span></div>
+      <div class="food-item"><span class="food-name">কলা</span><span class="food-amount">১টি</span></div>
+      <div class="food-item"><span class="food-name">সোলা / সাবুদানা</span><span class="food-amount">আধা কাপ</span></div>
+      <div class="food-item"><span class="food-name">চিনাবাদাম</span><span class="food-amount">এক মুঠো</span></div>
+    </div>
+  </div>
+
+  <!-- সকালের হাঁটা -->
+  <div class="activity-row">
+    <div class="activity-item">
+      <div class="activity-time">সকাল ৮:৩০ – ৯:০০</div>
+      <div class="activity-name">সকালের হাঁটা (হালকা)</div>
+    </div>
+  </div>
+
+  <!-- সকালের মাঝে স্ন্যাক -->
+  <div class="meal-card">
+    <div class="meal-header">
+      <span class="badge badge-snack">স্ন্যাক</span>
+      <span class="meal-title">সকালের মাঝে স্ন্যাক</span>
+      <span class="meal-time">সকাল ১০:৩০</span>
+    </div>
+    <div class="food-grid">
+      <div class="food-item"><span class="food-name">কিসমিস</span><span class="food-amount">১ মুঠো (২০–২৫টি)</span></div>
+      <div class="food-item"><span class="food-name">খেজুর</span><span class="food-amount">৩ থেকে ৪টি</span></div>
+    </div>
+  </div>
+
+  <!-- দুপুরের খাবার -->
+  <div class="meal-card">
+    <div class="meal-header">
+      <span class="badge badge-noon">দুপুর</span>
+      <span class="meal-title">দুপুরের খাবার</span>
+      <span class="meal-time">দুপুর ১:০০ – ১:৩০</span>
+    </div>
+    <div class="food-grid">
+      <div class="food-item"><span class="food-name">ভাত</span><span class="food-amount">২ – ২.৫ কাপ</span></div>
+      <div class="food-item"><span class="food-name">মাছ অথবা মুরগি</span><span class="food-amount">১ পিস (মাঝারি)</span></div>
+      <div class="food-item"><span class="food-name">ডাল</span><span class="food-amount">১ কাপ</span></div>
+      <div class="food-item"><span class="food-name">ঘি (ভাতে)</span><span class="food-amount">১ চা চামচ</span></div>
+    </div>
+  </div>
+
+  <!-- বিকালের স্ন্যাক -->
+  <div class="meal-card">
+    <div class="meal-header">
+      <span class="badge badge-snack">স্ন্যাক</span>
+      <span class="meal-title">বিকালের স্ন্যাক</span>
+      <span class="meal-time">বিকাল ৪:৩০ – ৫:০০</span>
+    </div>
+    <div class="food-grid">
+      <div class="food-item"><span class="food-name">কিসমিস</span><span class="food-amount">১ মুঠো</span></div>
+      <div class="food-item"><span class="food-name">খেজুর</span><span class="food-amount">৩ থেকে ৪টি</span></div>
+      <div class="food-item"><span class="food-name">চিনাবাদাম</span><span class="food-amount">এক মুঠো</span></div>
+      <div class="food-item"><span class="food-name">কলা</span><span class="food-amount">১টি</span></div>
+    </div>
+  </div>
+
+  <!-- রাতের খাবার -->
+  <div class="meal-card">
+    <div class="meal-header">
+      <span class="badge badge-night">রাত</span>
+      <span class="meal-title">রাতের খাবার</span>
+      <span class="meal-time">রাত ৮:০০ – ৮:৩০</span>
+    </div>
+    <div class="food-grid">
+      <div class="food-item"><span class="food-name">ভাত</span><span class="food-amount">১.৫ – ২ কাপ</span></div>
+      <div class="food-item"><span class="food-name">ডিম</span><span class="food-amount">১টি</span></div>
+      <div class="food-item"><span class="food-name">ডাল</span><span class="food-amount">আধা কাপ</span></div>
+      <div class="food-item"><span class="food-name">কলা</span><span class="food-amount">১টি</span></div>
+      <div class="food-item"><span class="food-name">ঘি (ভাতে)</span><span class="food-amount">১ চা চামচ</span></div>
+    </div>
+  </div>
+
+  <!-- রাতের কার্যক্রম -->
+  <div class="activity-row">
+    <div class="activity-item">
+      <div class="activity-time">রাত ৯:০০ – ৯:৩০</div>
+      <div class="activity-name">২ কিমি দৌড় (খাবারের ১ ঘণ্টা পর)</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-time">রাত ১০:০০ – ১০:৩০</div>
+      <div class="activity-name">ঘুমানোর আগে — ফুল ফ্যাট দুধ ১ গ্লাস (ঐচ্ছিক)</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="summary">
+    <div class="summary-box">
+      <div class="summary-label">আনুমানিক দৈনিক ক্যালরি</div>
+      <div class="summary-val">২৩০০ – ২৬০০ kcal</div>
+    </div>
+    <div class="summary-box">
+      <div class="summary-label">মোট খাবার</div>
+      <div class="summary-val">৩ বেলা + ২ স্ন্যাক</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    ভাত কখনো বাদ দেবে না। ঘি ও দুধ ক্যালরি বাড়ানোর সহজ উপায়। প্রতিদিন একই সময়ে খাওয়ার চেষ্টা করো।
+  </div>
+
+</div>
+</body>
+</html>
